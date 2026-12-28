@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start Here</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1b33'/%3E%3Crect x='6' y='7' width='20' height='9' rx='2' fill='%23bcdcf5'/%3E%3Crect x='6' y='19' width='20' height='2' fill='%238fb2d0'/%3E%3Crect x='6' y='24' width='20' height='2' fill='%238fb2d0'/%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: dark;
+    --navy: #0b1b33;
+    --line: #2a4568;
+    --sky: #bcdcf5;
+    --text: #d9eaf8;
+    --muted: #8fb2d0;
+    --ink-soft: #365a7c;
+    /* Fine paper grain, drawn in the page so nothing has to load */
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .6 0 0 0 0 .78 0 0 0 0 .95 0 0 0 .55 -.12'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+    --weave:
+      repeating-linear-gradient(0deg, rgb(188 220 245 / .035) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(90deg, rgb(188 220 245 / .025) 0 1px, transparent 1px 4px);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: clamp(2rem, 11vh, 7rem) clamp(1rem, 5vw, 3rem) 3rem;
+    background: var(--weave), var(--grain), var(--navy);
+    color: var(--text);
+    font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  }
+
+  main { max-width: 50rem; margin: 0 auto; }
+
+  h1 {
+    margin: 0 0 1.5rem;
+    font-size: 1.125rem;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  ol { list-style: none; margin: 0; padding: 0; }
+
+  .slot {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: start;
+    gap: 1rem;
+    padding: 1.15rem clamp(1rem, 4vw, 2.25rem);
+  }
+
+  .slot + .slot { border-bottom: 1px solid var(--line); }
+
+  .slot:first-child {
+    gap: clamp(.9rem, 3vw, 1.5rem);
+    margin-bottom: 1rem;
+    padding-block: clamp(2rem, 7vh, 3.75rem);
+    border-radius: 6px;
+    background:
+      repeating-linear-gradient(0deg, rgb(11 27 51 / .045) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(90deg, rgb(11 27 51 / .035) 0 1px, transparent 1px 4px),
+      var(--sky);
+    color: var(--navy);
+  }
+
+  textarea {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    resize: none;
+    overflow: hidden;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 1.375rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  textarea::placeholder { color: var(--muted); opacity: 1; }
+
+  .slot:first-child textarea {
+    font-size: clamp(1.9rem, 5.5vw, 3.25rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -.02em;
+  }
+
+  .slot:first-child textarea::placeholder { color: var(--ink-soft); }
+
+  .slot:focus-within:not(:first-child) { border-bottom-color: var(--sky); }
+
+  input[type="checkbox"] {
+    appearance: none;
+    color: inherit;
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: .18rem 0 0;
+    border: 2px solid currentColor;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .slot:first-child input {
+    width: 2.1rem;
+    height: 2.1rem;
+    margin-top: clamp(.05rem, .8vw, .42rem);
+  }
+
+  input:disabled { opacity: .35; cursor: default; }
+  input:checked { background: currentColor; }
+
+  input:checked::after {
+    content: "";
+    width: 32%;
+    height: 62%;
+    margin-top: -12%;
+    border: solid var(--navy);
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+  }
+
+  .slot:first-child input:checked::after { border-color: var(--sky); }
+
+  .done textarea { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 2px; }
+  .slot.done:first-child textarea { color: var(--ink-soft); }
+
+  .handle {
+    width: 2rem;
+    height: 2rem;
+    margin-right: -.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 5px;
+    color: inherit;
+    background: none;
+    opacity: .65;
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .handle svg { display: block; margin: auto; }
+  .handle:hover, .handle:focus-visible { opacity: 1; }
+  .slot:first-child .handle { margin-top: clamp(.05rem, .8vw, .42rem); }
+  .empty .handle { visibility: hidden; }
+
+  .dragging { opacity: .5; }
+  body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select: none; }
+  .drop-target { outline: 2px dashed var(--sky); outline-offset: 4px; }
+
+  :is(input, button):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+  #leftovers {
+    margin-top: 3rem;
+    padding: 0 clamp(1rem, 4vw, 2.25rem);
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  #leftovers h2 { margin: 0 0 .5rem; font-size: 1rem; font-weight: 600; }
+  #leftovers ul { list-style: none; margin: 0; padding: 0; }
+
+  #leftovers li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: .3rem 0;
+  }
+
+  #leftovers li span { min-width: 0; overflow-wrap: anywhere; }
+  #leftovers p { margin: .5rem 0 0; }
+
+  #leftovers button {
+    flex: none;
+    padding: .25rem 0;
+    border: 0;
+    background: none;
+    color: var(--sky);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  #leftovers button:disabled { color: var(--muted); text-decoration: none; cursor: default; opacity: .6; }
+
+  #warning { margin: 2rem 0 0; color: #ffd9a8; }
+
+  [hidden] { display: none !important; }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="today"></h1>
+
+  <ol id="slots" aria-label="Top three priorities"></ol>
+
+  <section id="leftovers" hidden>
+    <h2></h2>
+    <ul></ul>
+    <p hidden>Clear a slot to bring one over.</p>
+  </section>
+
+  <p id="warning" role="alert" hidden>This browser is blocking saved data, so your priorities will be lost when you close the page.</p>
+  <div id="announce" class="sr-only" aria-live="polite"></div>
+</main>
+
+<script>
+(() => {
+  const KEY = "start-here";
+  const PLACEHOLDERS = ["What matters most today?", "Second priority", "Third priority"];
+  const $ = (selector) => document.querySelector(selector);
+
+  /* ---------- Dates (always the local calendar day) ---------- */
+
+  const dayKey = (d = new Date()) =>
+    [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+
+  function dayLabel(key) {
+    const [y, m, d] = key.split("-").map(Number);
+    const then = new Date(y, m - 1, d);
+    const now = new Date();
+    const daysAgo = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - then) / 864e5);
+    if (daysAgo === 1) return "yesterday";
+    if (daysAgo > 1 && daysAgo < 7) return then.toLocaleDateString("en-US", { weekday: "long" });
+    return then.toLocaleDateString("en-US", { month: "long", day: "numeric" });
+  }
+
+  /* ---------- Saved data ---------- */
+
+  const emptySlots = () => Array.from({ length: 3 }, () => ({ text: "", done: false }));
+
+  function load() {
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(KEY)); } catch {}
+    const slots = emptySlots().map((blank, i) => {
+      const s = saved?.slots?.[i];
+      return typeof s?.text === "string" ? { text: s.text, done: !!s.done } : blank;
+    });
+    const left = saved?.leftovers;
+    return {
+      date: typeof saved?.date === "string" ? saved.date : dayKey(),
+      slots,
+      leftovers: typeof left?.date === "string" && Array.isArray(left.items)
+        ? { date: left.date, items: left.items.filter((t) => typeof t === "string") }
+        : null,
+    };
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+      $("#warning").hidden = true;
+    } catch {
+      $("#warning").hidden = false;
+    }
+  }
+
+  // Start a fresh day. A day the page was opened but left blank doesn't count
+  // as used, so older unfinished items stay listed.
+  function rollOver() {
+    const today = dayKey();
+    if (state.date === today) return false;
+    const used = state.slots.filter((s) => s.text.trim());
+    if (used.length) {
+      state.leftovers = { date: state.date, items: used.filter((s) => !s.done).map((s) => s.text.trim()) };
+    }
+    state.date = today;
+    state.slots = emptySlots();
+    save();
+    return true;
+  }
+
+  /* ---------- The three slots ---------- */
+
+  const rows = PLACEHOLDERS.map((placeholder, i) => {
+    const li = document.createElement("li");
+    li.className = "slot";
+    li.innerHTML = `
+      <input type="checkbox" aria-label="Priority ${i + 1} done">
+      <textarea rows="1" aria-label="Priority ${i + 1}" placeholder="${placeholder}"></textarea>
+      <button type="button" class="handle" aria-label="Reorder priority ${i + 1}. Use the up and down arrow keys." title="Drag to reorder">
+        <svg width="12" height="18" viewBox="0 0 12 18" fill="currentColor" aria-hidden="true">
+          <circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/>
+          <circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/>
+          <circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/>
+        </svg>
+      </button>`;
+    $("#slots").append(li);
+    const row = {
+      li,
+      check: li.querySelector("input"),
+      text: li.querySelector("textarea"),
+      handle: li.querySelector(".handle"),
+    };
+
+    row.text.addEventListener("input", () => {
+      lastEdit = Date.now();
+      if (/[\r\n]/.test(row.text.value)) row.text.value = row.text.value.replace(/\s*[\r\n]+\s*/g, " ");
+      state.slots[i].text = row.text.value;
+      if (!row.text.value.trim()) state.slots[i].done = false;
+      save();
+      render();
+    });
+
+    row.text.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" || e.isComposing) return;
+      e.preventDefault();
+      if (rows[i + 1]) rows[i + 1].text.focus();
+      else row.text.blur();
+    });
+
+    row.check.addEventListener("change", () => {
+      state.slots[i].done = row.check.checked;
+      save();
+      render();
+    });
+
+    row.handle.addEventListener("keydown", (e) => {
+      const to = i + ({ ArrowUp: -1, ArrowDown: 1 }[e.key] ?? 0);
+      if (to === i) return;
+      e.preventDefault();
+      if (rows[to]) { move(i, to); rows[to].handle.focus(); }
+    });
+
+    row.handle.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      let target = i;
+      row.handle.setPointerCapture(e.pointerId);
+      row.li.classList.add("dragging");
+      document.body.classList.add("is-dragging");
+
+      const onMove = (ev) => {
+        const under = rows.findIndex((r) => ev.clientY < r.li.getBoundingClientRect().bottom);
+        target = under === -1 ? rows.length - 1 : under;
+        rows.forEach((r, n) => r.li.classList.toggle("drop-target", n === target && n !== i));
+      };
+      const finish = (ev) => {
+        row.handle.removeEventListener("pointermove", onMove);
+        row.handle.removeEventListener("pointerup", finish);
+        row.handle.removeEventListener("pointercancel", finish);
+        rows.forEach((r) => r.li.classList.remove("drop-target", "dragging"));
+        document.body.classList.remove("is-dragging");
+        if (ev.type === "pointerup" && target !== i) move(i, target);
+      };
+      row.handle.addEventListener("pointermove", onMove);
+      row.handle.addEventListener("pointerup", finish);
+      row.handle.addEventListener("pointercancel", finish);
+    });
+
+    return row;
+  });
+
+  function move(from, to) {
+    const [item] = state.slots.splice(from, 1);
+    state.slots.splice(to, 0, item);
+    save();
+    render();
+    $("#announce").textContent = `Moved to priority ${to + 1}`;
+  }
+
+  function bringOver(index) {
+    const slot = state.slots.findIndex((s) => !s.text.trim());
+    if (slot === -1) return;
+    const [text] = state.leftovers.items.splice(index, 1);
+    state.slots[slot] = { text, done: false };
+    save();
+    render();
+    rows[slot].text.focus();
+  }
+
+  /* ---------- Drawing the page ---------- */
+
+  function fitHeights() {
+    for (const { text } of rows) {
+      text.style.height = "auto";
+      text.style.height = text.scrollHeight + "px";
+    }
+  }
+
+  function render() {
+    $("#today").textContent = new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+
+    rows.forEach((row, i) => {
+      const { text, done } = state.slots[i];
+      const empty = !text.trim();
+      if (row.text.value !== text) row.text.value = text;
+      row.check.checked = done;
+      row.check.disabled = empty;
+      row.li.classList.toggle("done", done);
+      row.li.classList.toggle("empty", empty);
+    });
+    fitHeights();
+
+    const items = state.leftovers?.items ?? [];
+    const full = state.slots.every((s) => s.text.trim());
+    $("#leftovers").hidden = !items.length;
+    if (!items.length) return;
+    $("#leftovers h2").textContent = `Unfinished from ${dayLabel(state.leftovers.date)}`;
+    $("#leftovers p").hidden = !full;
+    $("#leftovers ul").replaceChildren(...items.map((text, i) => {
+      const li = document.createElement("li");
+      const span = document.createElement("span");
+      const button = document.createElement("button");
+      span.textContent = text;
+      button.type = "button";
+      button.textContent = "Bring over";
+      button.setAttribute("aria-label", `Bring over: ${text}`);
+      button.disabled = full;
+      button.addEventListener("click", () => bringOver(i));
+      li.append(span, button);
+      return li;
+    }));
+  }
+
+  /* ---------- Start up, and stay current in a tab left open ---------- */
+
+  let lastEdit = 0;
+  let state = load();
+  rollOver();
+  save();
+  render();
+  if (state.slots.every((s) => !s.text)) rows[0].text.focus();
+
+  // Don't clear the page under someone who is typing past midnight.
+  const checkDay = () => {
+    if (Date.now() - lastEdit > 5 * 60e3 && rollOver()) render();
+  };
+  document.addEventListener("visibilitychange", checkDay);
+  window.addEventListener("focus", checkDay);
+  setInterval(checkDay, 60e3);
+
+  // Keep several open copies of the page in step with each other.
+  window.addEventListener("storage", (e) => {
+    if (e.key !== KEY && e.key !== null) return;
+    state = load();
+    render();
+  });
+
+  window.addEventListener("resize", fitHeights);
+})();
+</script>
+</body>
+</html>
