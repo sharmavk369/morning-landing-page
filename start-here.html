@@ -13,6 +13,8 @@
     --sky: #bcdcf5;
     --green: #4cc38a;
     --gold: #e0b04a;
+    --red: #e5484d;
+    --yellow: #f7e463;
     --text: #d9eaf8;
     --muted: #8fb2d0;
     --ink-soft: #365a7c;
@@ -38,7 +40,7 @@
 
   h1 {
     position: relative;
-    margin: 0 0 2rem;
+    margin: 0 0 3.125rem;
     padding-bottom: 1rem;
     border-bottom: 3px solid var(--green);
     font-size: 1.125rem;
@@ -46,13 +48,16 @@
     color: var(--muted);
   }
 
-  /* Golden line, just below the green one */
+  /* Golden, red and yellow lines, evenly spaced below the green one */
   h1::after {
     content: "";
     position: absolute;
     inset: calc(100% + 9px) 0 auto;
-    height: 3px;
-    background: var(--gold);
+    height: 21px;
+    background: linear-gradient(
+      var(--gold) 0 3px, transparent 3px 9px,
+      var(--red) 9px 12px, transparent 12px 18px,
+      var(--yellow) 18px 21px);
   }
 
   ol { list-style: none; margin: 0; padding: 0; }
