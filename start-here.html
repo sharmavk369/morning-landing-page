@@ -12,6 +12,7 @@
     --line: #2a4568;
     --sky: #bcdcf5;
     --green: #4cc38a;
+    --gold: #e0b04a;
     --text: #d9eaf8;
     --muted: #8fb2d0;
     --ink-soft: #365a7c;
@@ -36,12 +37,22 @@
   main { max-width: 50rem; margin: 0 auto; }
 
   h1 {
-    margin: 0 0 1.5rem;
+    position: relative;
+    margin: 0 0 2rem;
     padding-bottom: 1rem;
     border-bottom: 3px solid var(--green);
     font-size: 1.125rem;
     font-weight: 400;
     color: var(--muted);
+  }
+
+  /* Golden line, just below the green one */
+  h1::after {
+    content: "";
+    position: absolute;
+    inset: calc(100% + 9px) 0 auto;
+    height: 3px;
+    background: var(--gold);
   }
 
   ol { list-style: none; margin: 0; padding: 0; }
